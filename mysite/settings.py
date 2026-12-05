@@ -1,3 +1,4 @@
+
 """
 Django settings for mysite project.
 
@@ -25,7 +26,7 @@ SECRET_KEY = 'django-insecure--eu&@va%utmc0^+wex_ox048_*93f(y5v74jy#2_9)0^01m3^x
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'pythonanywhere.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'ladywolfe77.pythonanywhere.com']
 
 
 # Application definition
