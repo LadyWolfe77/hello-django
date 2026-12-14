@@ -41,6 +41,14 @@ h4 {
     width: 100%;
 }
 
+.top-menu {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
 .top-menu,
 .top-menu:hover,
 .top-menu:visited {
@@ -77,3 +85,15 @@ h4 {
     background-color: #C25100;
 }
 
+#logout {
+    font-family: 'Lobster', cursive;
+
+}
+
+small a,
+small a:hover,
+small a:visited {
+    font-size: 15pt;
+    color: #ffffff;
+    text-decoration: none;
+}
