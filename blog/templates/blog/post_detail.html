@@ -1,20 +1,36 @@
+
 {% extends 'blog/base.html' %}
 
 {% block content %}
     <article class="post">
-        <aside class="actions">
-            {% if user.is_authenticated %}
+        {% if user.is_authenticated %}
+            <aside class="actions">
                 <a class="btn btn-secondary" href="{% url 'post_edit' pk=post.pk %}">
-            {% include './icons/bootstrap-icons-1.11.3/pencil-fill.svg' %}
+                    {% include './icons/bootstrap-icons-1.11.3/pencil-fill.svg' %}
                 </a>
-{% endif %}
-        <p>Authenticated: {{ user.is_authenticated }}</p>
-        </aside>
-        {% if post.published_date %}
-            <time class="date">
-                {{ post.published_date }}
-            </time>
+
+                <form method="POST" action="{% url 'post_remove' pk=post.pk %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-secondary">
+                        {% include './icons/bootstrap-icons-1.11.3/trash-fill.svg' %}
+                    </button>
+                </form>
+            </aside>
         {% endif %}
+
+        {% if post.published_date %}
+            <div class="date">
+                {{ post.published_date }}
+            </div>
+        {% else %}
+            <aside class="actions">
+                <form method="POST" action="{% url 'post_publish' pk=post.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-secondary">Publish</button>
+                </form>
+            </aside>
+        {% endif %}
+
         <h2>{{ post.title }}</h2>
         <p>{{ post.text|linebreaksbr }}</p>
     </article>
